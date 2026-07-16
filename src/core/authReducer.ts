@@ -1,5 +1,5 @@
 import { AuthActionTypeEnum, AuthStateEnum } from "../types";
-import { AuthAction, AuthState } from "./authState";
+import type { AuthAction, AuthState } from "./authState";
 
 export const initialAuthState: AuthState = { status: AuthStateEnum.LOADING };
 export function authReducer(state: AuthState, action: AuthAction): AuthState {

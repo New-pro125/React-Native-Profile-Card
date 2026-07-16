@@ -1,6 +1,7 @@
-import {
+import type {
   JSX,
-  ReactNode,
+  ReactNode} from "react";
+import {
   useCallback,
   useEffect,
   useMemo,
@@ -10,7 +11,8 @@ import {
 import type { AuthAdapter } from "../adapters/AuthAdapter";
 import { authReducer, initialAuthState } from "../core/authReducer";
 import { AuthActionTypeEnum } from "../types";
-import { AuthContext, AuthContextValue } from "./AuthContext";
+import type { AuthContextValue } from "./AuthContext";
+import { AuthContext } from "./AuthContext";
 
 export interface AuthProviderProps {
   adapter: AuthAdapter;

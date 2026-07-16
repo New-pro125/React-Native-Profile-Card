@@ -11,9 +11,9 @@ function StatusProbe() {
 function ActionProbe({ onError }: { onError?: (error: unknown) => void }) {
   const auth = useAuth();
   const handleLoginClick = () =>
-    auth.login({}).catch((error) => onError?.(error));
+    auth.login({}).catch((error: unknown) => onError?.(error));
   const handleLogoutClick = () =>
-    auth.logout().catch((error) => onError?.(error));
+    auth.logout().catch((error: unknown) => onError?.(error));
   return (
     <div>
       <div data-testid="status">{auth.status}</div>
@@ -43,9 +43,9 @@ describe("AuthProvider initialization", () => {
         <StatusProbe />
       </AuthProvider>,
     );
-    await waitFor(() =>
-      expect(screen.getByTestId("status")).toHaveTextContent("authenticated"),
-    );
+    await waitFor(() => {
+      expect(screen.getByTestId("status")).toHaveTextContent("authenticated");
+    });
   });
   it("should transition to unauthenticated when getSession resolves with null", async () => {
     const adapter = createMockAuthAdapter({
@@ -56,9 +56,9 @@ describe("AuthProvider initialization", () => {
         <StatusProbe />
       </AuthProvider>,
     );
-    await waitFor(() =>
-      expect(screen.getByTestId("status")).toHaveTextContent("unauthenticated"),
-    );
+    await waitFor(() => {
+      expect(screen.getByTestId("status")).toHaveTextContent("unauthenticated");
+    });
   });
   it("should fail closed to unauthenticated when getSession rejects", async () => {
     const adapter = createMockAuthAdapter({
@@ -69,9 +69,9 @@ describe("AuthProvider initialization", () => {
         <StatusProbe />
       </AuthProvider>,
     );
-    await waitFor(() =>
-      expect(screen.getByTestId("status")).toHaveTextContent("unauthenticated"),
-    );
+    await waitFor(() => {
+      expect(screen.getByTestId("status")).toHaveTextContent("unauthenticated");
+    });
   });
   it("should not update the state after unmount while getSession is pending", async () => {
     let resolveSession: (
@@ -106,9 +106,9 @@ describe("AuthProvider initialization", () => {
         </AuthProvider>
       </StrictMode>,
     );
-    await waitFor(() =>
-      expect(screen.getByTestId("status")).toHaveTextContent("unauthenticated"),
-    );
+    await waitFor(() => {
+      expect(screen.getByTestId("status")).toHaveTextContent("unauthenticated");
+    });
     expect(getSession).toHaveBeenCalledTimes(1);
   });
 });
@@ -124,15 +124,15 @@ describe("AuthProvider login/logout", () => {
         <ActionProbe />
       </AuthProvider>,
     );
-    await waitFor(() =>
-      expect(screen.getByTestId("status")).toHaveTextContent("unauthenticated"),
-    );
+    await waitFor(() => {
+      expect(screen.getByTestId("status")).toHaveTextContent("unauthenticated");
+    });
     await act(async () => {
       screen.getByText("Login").click();
     });
-    await waitFor(() =>
-      expect(screen.getByTestId("status")).toHaveTextContent("authenticated"),
-    );
+    await waitFor(() => {
+      expect(screen.getByTestId("status")).toHaveTextContent("authenticated");
+    });
   });
   it("should propagate login errors without changing state", async () => {
     const onError = jest.fn();
@@ -145,13 +145,15 @@ describe("AuthProvider login/logout", () => {
         <ActionProbe onError={onError} />
       </AuthProvider>,
     );
-    await waitFor(() =>
-      expect(screen.getByTestId("status")).toHaveTextContent("unauthenticated"),
-    );
+    await waitFor(() => {
+      expect(screen.getByTestId("status")).toHaveTextContent("unauthenticated");
+    });
     await act(async () => {
       screen.getByText("Login").click();
     });
-    await waitFor(() => expect(onError).toHaveBeenCalledTimes(1));
+    await waitFor(() => {
+      expect(onError).toHaveBeenCalledTimes(1);
+    });
     expect(screen.getByTestId("status")).toHaveTextContent("unauthenticated");
   });
   it("should deduplicate concurrent login calls while one is in-flight", async () => {
@@ -165,9 +167,9 @@ describe("AuthProvider login/logout", () => {
         <ActionProbe />
       </AuthProvider>,
     );
-    await waitFor(() =>
-      expect(screen.getByTestId("status")).toHaveTextContent("unauthenticated"),
-    );
+    await waitFor(() => {
+      expect(screen.getByTestId("status")).toHaveTextContent("unauthenticated");
+    });
     await act(async () => {
       screen.getByText("Login").click();
       screen.getByText("Login").click();
@@ -184,15 +186,15 @@ describe("AuthProvider login/logout", () => {
         <ActionProbe />
       </AuthProvider>,
     );
-    await waitFor(() =>
-      expect(screen.getByTestId("status")).toHaveTextContent("authenticated"),
-    );
+    await waitFor(() => {
+      expect(screen.getByTestId("status")).toHaveTextContent("authenticated");
+    });
     await act(async () => {
       screen.getByText("Logout").click();
     });
-    await waitFor(() =>
-      expect(screen.getByTestId("status")).toHaveTextContent("unauthenticated"),
-    );
+    await waitFor(() => {
+      expect(screen.getByTestId("status")).toHaveTextContent("unauthenticated");
+    });
   });
   it("should propagate logout errors without changing state", async () => {
     const onError = jest.fn();
@@ -205,13 +207,15 @@ describe("AuthProvider login/logout", () => {
         <ActionProbe onError={onError} />
       </AuthProvider>,
     );
-    await waitFor(() =>
-      expect(screen.getByTestId("status")).toHaveTextContent("authenticated"),
-    );
+    await waitFor(() => {
+      expect(screen.getByTestId("status")).toHaveTextContent("authenticated");
+    });
     await act(async () => {
       screen.getByText("Logout").click();
     });
-    await waitFor(() => expect(onError).toHaveBeenCalledTimes(1));
+    await waitFor(() => {
+      expect(onError).toHaveBeenCalledTimes(1);
+    });
     expect(screen.getByTestId("status")).toHaveTextContent("authenticated");
   });
 });

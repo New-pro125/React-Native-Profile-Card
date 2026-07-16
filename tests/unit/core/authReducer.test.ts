@@ -1,5 +1,5 @@
 import { authReducer, initialAuthState } from "../../../src/core/authReducer";
-import { AuthState } from "../../../src/core/authState";
+import type { AuthState } from "../../../src/core/authState";
 import { AuthActionTypeEnum, AuthStateEnum } from "../../../src/types";
 
 describe("authReducer", () => {

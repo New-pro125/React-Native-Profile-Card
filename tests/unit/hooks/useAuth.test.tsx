@@ -24,7 +24,7 @@ describe("useAuth", () => {
       </AuthProvider>,
     );
     await waitFor(() =>
-      expect(screen.getByTestId("status")).toHaveTextContent("authenticated"),
+      { expect(screen.getByTestId("status")).toHaveTextContent("authenticated"); },
     );
   });
   it("should keep login and logout references stable across re-renders", async () => {
@@ -45,7 +45,7 @@ describe("useAuth", () => {
       </AuthProvider>,
     );
     await waitFor(() =>
-      expect(screen.getByTestId("status")).toHaveTextContent("authenticated"),
+      { expect(screen.getByTestId("status")).toHaveTextContent("authenticated"); },
     );
     expect(seenLogins.size).toBe(1);
     expect(seenLogouts.size).toBe(1);
