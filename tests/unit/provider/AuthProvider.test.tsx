@@ -22,11 +22,10 @@ function ActionProbe({ onError }: { onError?: (error: unknown) => void }) {
     </div>
   );
 }
-const getSession = jest.fn(() => new Promise(() => {}));
 describe("AuthProvider initialization", () => {
   it("should start in loading state before getSession resolves", () => {
     const adapter = createMockAuthAdapter({
-      getSession,
+      getSession: jest.fn(() => new Promise(() => {})),
     });
     render(
       <AuthProvider adapter={adapter}>
@@ -129,7 +128,7 @@ describe("AuthProvider login/logout", () => {
       expect(screen.getByTestId("status")).toHaveTextContent("unauthenticated"),
     );
     await act(async () => {
-      screen.getByText("login").click();
+      screen.getByText("Login").click();
     });
     await waitFor(() =>
       expect(screen.getByTestId("status")).toHaveTextContent("authenticated"),
@@ -150,7 +149,7 @@ describe("AuthProvider login/logout", () => {
       expect(screen.getByTestId("status")).toHaveTextContent("unauthenticated"),
     );
     await act(async () => {
-      screen.getByText("login").click();
+      screen.getByText("Login").click();
     });
     await waitFor(() => expect(onError).toHaveBeenCalledTimes(1));
     expect(screen.getByTestId("status")).toHaveTextContent("unauthenticated");
@@ -170,8 +169,8 @@ describe("AuthProvider login/logout", () => {
       expect(screen.getByTestId("status")).toHaveTextContent("unauthenticated"),
     );
     await act(async () => {
-      screen.getByText("login").click();
-      screen.getByText("login").click();
+      screen.getByText("Login").click();
+      screen.getByText("Login").click();
     });
     expect(login).toHaveBeenCalledTimes(1);
   });
@@ -189,7 +188,7 @@ describe("AuthProvider login/logout", () => {
       expect(screen.getByTestId("status")).toHaveTextContent("authenticated"),
     );
     await act(async () => {
-      screen.getByText("logout").click();
+      screen.getByText("Logout").click();
     });
     await waitFor(() =>
       expect(screen.getByTestId("status")).toHaveTextContent("unauthenticated"),
@@ -210,7 +209,7 @@ describe("AuthProvider login/logout", () => {
       expect(screen.getByTestId("status")).toHaveTextContent("authenticated"),
     );
     await act(async () => {
-      screen.getByText("logout").click();
+      screen.getByText("Logout").click();
     });
     await waitFor(() => expect(onError).toHaveBeenCalledTimes(1));
     expect(screen.getByTestId("status")).toHaveTextContent("authenticated");
